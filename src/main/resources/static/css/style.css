@@ -1,0 +1,123 @@
+:root {
+    --accent: #2b6cb0;
+    --accent-dark: #1f4f82;
+    --bg: #f3f4f6;
+    --border: #c9ced6;
+    --danger: #b83232;
+    --text: #222;
+    --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 12px 28px;
+    background: #1f3a5f;
+}
+.topbar .brand { color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; }
+.topbar nav a { color: #dbe7f5; text-decoration: none; }
+.topbar nav a:hover { text-decoration: underline; }
+
+.container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+.container-narrow { max-width: 720px; }
+
+.page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.page-head h1 { margin: 0; font-size: 24px; color: #1f3a5f; }
+
+.flash {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: #e3f4e6;
+    border: 1px solid #9ccfa6;
+    border-radius: 4px;
+    color: #1d5a2a;
+}
+
+/* кнопки */
+.btn {
+    display: inline-block;
+    padding: 7px 14px;
+    font: inherit;
+    color: var(--text);
+    background: #fdfdfd;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { background: #eef1f5; }
+.btn-primary { color: #fff; background: var(--accent); border-color: var(--accent-dark); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-danger { color: var(--danger); border-color: #e0b4b4; }
+.btn-danger:hover { background: #fbecec; }
+.btn-sm { padding: 3px 9px; font-size: 13px; }
+.btn:disabled { color: #9a9a9a; background: #e4e4e4; border-color: #b5b5b5; cursor: not-allowed; }
+
+/* фильтры */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.filters select, .filters input { min-width: 150px; }
+
+select, input[type="text"], input[type="date"], input[type="time"] {
+    padding: 6px 8px;
+    font: inherit;
+    border: 1px solid #8a8a8a;
+    border-radius: 3px;
+    background: #fff;
+}
+
+/* таблица */
+table.data { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); }
+table.data th, table.data td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+table.data th { background: #e6e9ee; font-weight: 700; }
+table.data tbody tr:hover { background: #f1f6fc; }
+.col-actions { width: 250px; }
+td.actions { white-space: nowrap; }
+td.empty { text-align: center; color: var(--muted); padding: 24px; }
+
+form.inline { display: inline; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+/* карточки (просмотр, форма) */
+.card { margin-bottom: 16px; padding: 16px 20px; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+.card h2 { margin: 0 0 10px; font-size: 16px; color: #1f3a5f; }
+dl { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+
+.buttons { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+
+/* форма */
+.field { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start; margin-bottom: 16px; }
+.field > label { padding-top: 8px; }
+.control select, .control input[type="text"] { width: 100%; }
+.control-row { display: flex; gap: 14px; align-items: flex-start; }
+.control-row .inline-label { padding-top: 8px; }
+.invalid { border-color: var(--danger) !important; background: #fff6f6; }
+.error { margin-top: 4px; color: var(--danger); font-size: 13px; }
+.hint { margin-top: 6px; font-size: 13px; color: var(--muted); font-style: italic; }
+.hint-warn { padding: 6px 10px; font-style: normal; color: #5a4500; background: #fff6d9; border: 1px solid #c9a100; border-radius: 3px; }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Экскурсия')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-head">
+        <h1 th:text="${excursion.topic}">Тема экскурсии</h1>
+    </div>
+
+    <section class="card">
+        <h2>Экскурсия</h2>
+        <dl>
+            <dt>Дата</dt>
+            <dd th:text="${#temporals.format(excursion.dateTime, 'dd.MM.yyyy')}">01.01.2026</dd>
+            <dt>Время</dt>
+            <dd th:text="${#temporals.format(excursion.dateTime, 'HH:mm')}">10:00</dd>
+        </dl>
+    </section>
+
+    <!-- Данные связанных сущностей -->
+    <section class="card">
+        <h2>Выставка</h2>
+        <dl>
+            <dt>Название</dt>
+            <dd th:text="${excursion.exhibition.name}">Название</dd>
+            <dt>Тема</dt>
+            <dd th:text="${excursion.exhibition.theme != null ? excursion.exhibition.theme : '–'}">Тема</dd>
+            <dt>Место</dt>
+            <dd th:text="${excursion.exhibition.place != null ? excursion.exhibition.place : '–'}">Место</dd>
+            <dt>Период</dt>
+            <dd th:text="${excursion.exhibition.startDate != null ? #temporals.format(excursion.exhibition.startDate, 'dd.MM.yyyy') : '–'}
+                         + ' — '
+                         + ${excursion.exhibition.endDate != null ? #temporals.format(excursion.exhibition.endDate, 'dd.MM.yyyy') : '–'}">Период</dd>
+        </dl>
+    </section>
+
+    <section class="card">
+        <h2>Гид</h2>
+        <dl>
+            <dt>ФИО</dt>
+            <dd th:text="${excursion.guide.fullName}">Фамилия Имя</dd>
+            <dt>Специализация</dt>
+            <dd th:text="${excursion.guide.specialization != null ? excursion.guide.specialization : '–'}">Специализация</dd>
+            <dt>Контакты</dt>
+            <dd th:text="${excursion.guide.contactInfo != null ? excursion.guide.contactInfo : '–'}">Контакты</dd>
+        </dl>
+    </section>
+
+    <div class="buttons">
+        <a class="btn" th:href="@{/excursions}">← К списку</a>
+        <a class="btn btn-primary" th:href="@{/excursions/{id}/edit(id=${excursion.id})}">Изменить</a>
+        <form class="inline" method="post"
+              th:action="@{/excursions/{id}/delete(id=${excursion.id})}"
+              onsubmit="return confirm('Удалить эту экскурсию?');">
+            <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Не найдено')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container container-narrow">
+    <section class="card">
+        <h1>404 — не найдено</h1>
+        <p>Запрошенная страница или запись не существует (возможно, экскурсия уже удалена).</p>
+        <p class="muted" th:if="${path}" th:text="${path}">/путь</p>
+        <a class="btn btn-primary" th:href="@{/excursions}">К расписанию экскурсий</a>
+    </section>
+</main>
+</body>
+</html>

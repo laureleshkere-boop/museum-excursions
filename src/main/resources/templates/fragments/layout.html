@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Общие части страниц: подключаются через th:replace -->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' — Музей'">Музей</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar" th:fragment="header">
+    <a class="brand" th:href="@{/excursions}">Организация выставок в музее</a>
+    <nav>
+        <a th:href="@{/excursions}">Расписание экскурсий</a>
+    </nav>
+</header>
+
+<div th:fragment="flash">
+    <div class="flash" th:if="${success}" th:text="${success}">Сообщение</div>
+</div>
+
+</body>
+</html>

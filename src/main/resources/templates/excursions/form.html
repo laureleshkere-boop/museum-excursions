@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Планирование экскурсии')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container container-narrow">
+
+    <div class="page-head">
+        <h1 th:text="${form.id == null} ? 'Планирование экскурсии' : 'Редактирование экскурсии'">Планирование экскурсии</h1>
+    </div>
+
+    <!-- Одна форма и для добавления, и для изменения: режим определяет скрытое поле id -->
+    <form method="post" th:action="@{/excursions/save}" th:object="${form}" novalidate class="card form">
+
+        <input type="hidden" th:field="*{id}">
+
+        <!-- Выставка -->
+        <div class="field">
+            <label for="exhibitionId">Выставка *</label>
+            <div class="control">
+                <select th:field="*{exhibitionId}" th:errorclass="invalid">
+                    <option value="">— выберите выставку —</option>
+                    <option th:each="ex : ${exhibitions}" th:value="${ex.id}" th:text="${ex.name}">Выставка</option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('exhibitionId')}" th:errors="*{exhibitionId}">Ошибка</div>
+            </div>
+        </div>
+
+        <!-- Дата и время -->
+        <div class="field">
+            <label for="date">Дата *</label>
+            <div class="control control-row">
+                <div>
+                    <input type="date" th:field="*{date}" th:errorclass="invalid">
+                    <div class="error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">Ошибка</div>
+                </div>
+                <label class="inline-label" for="time">Время *</label>
+                <div>
+                    <input type="time" th:field="*{time}" th:errorclass="invalid">
+                    <div class="error" th:if="${#fields.hasErrors('time')}" th:errors="*{time}">Ошибка</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тема -->
+        <div class="field">
+            <label for="topic">Тема *</label>
+            <div class="control">
+                <input type="text" th:field="*{topic}" th:errorclass="invalid" maxlength="200" placeholder="Например: Мифы и легенды Нила">
+                <div class="error" th:if="${#fields.hasErrors('topic')}" th:errors="*{topic}">Ошибка</div>
+            </div>
+        </div>
+
+        <!-- Гид: после выбора даты и времени JS оставляет в списке только свободных гидов -->
+        <div class="field">
+            <label for="guideId">Гид *</label>
+            <div class="control">
+                <select th:field="*{guideId}" th:errorclass="invalid"
+                        th:data-url="@{/guides/free}"
+                        th:data-exclude="${form.id != null ? form.id : ''}">
+                    <option value="">— выберите гида —</option>
+                    <option th:each="g : ${guides}" th:value="${g.id}"
+                            th:text="${g.specialization != null ? g.fullName + ' — ' + g.specialization : g.fullName}">Гид</option>
+                    <option th:if="${busySelected != null}" th:value="${busySelected.id}"
+                            th:text="${busySelected.fullName + ' (занят в это время)'}">Занятый гид</option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('guideId')}" th:errors="*{guideId}">Ошибка</div>
+
+                <div id="guide-hint" class="hint"
+                     th:classappend="${guidesFiltered and #lists.isEmpty(guides)} ? 'hint-warn'"
+                     th:text="${guidesFiltered ? (#lists.isEmpty(guides) ? 'На выбранное время нет свободных гидов. Выберите другую дату или время.' : 'Показаны только гиды, свободные в выбранное время.') : 'Выберите дату и время — в списке останутся только свободные гиды.'}">
+                    Подсказка
+                </div>
+            </div>
+        </div>
+
+        <p class="muted">* — обязательные поля</p>
+
+        <div class="buttons">
+            <button id="submit-btn" class="btn btn-primary" type="submit"
+                    th:disabled="${guidesFiltered and #lists.isEmpty(guides)}"
+                    th:text="${form.id == null} ? 'Запланировать' : 'Сохранить'">Запланировать</button>
+            <a class="btn"
+               th:href="${form.id == null} ? @{/excursions} : @{/excursions/{id}(id=${form.id})}">Отмена</a>
+        </div>
+    </form>
+</main>
+
+<script th:src="@{/js/excursion-form.js}"></script>
+</body>
+</html>
