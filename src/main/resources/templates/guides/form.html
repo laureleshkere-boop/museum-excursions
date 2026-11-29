@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Гид')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container container-narrow">
+
+    <div class="page-head">
+        <h1 th:text="${form.id == null} ? 'Новый гид' : 'Редактирование гида'">Новый гид</h1>
+    </div>
+
+    <form method="post" th:action="@{/guides/save}" th:object="${form}" novalidate class="card form">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="field">
+            <label for="lastName">Фамилия *</label>
+            <div class="control">
+                <input type="text" th:field="*{lastName}" th:errorclass="invalid" maxlength="80">
+                <div class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="firstName">Имя *</label>
+            <div class="control">
+                <input type="text" th:field="*{firstName}" th:errorclass="invalid" maxlength="80">
+                <div class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="specialization">Специализация</label>
+            <div class="control">
+                <input type="text" th:field="*{specialization}" th:errorclass="invalid" maxlength="150">
+                <div class="error" th:if="${#fields.hasErrors('specialization')}" th:errors="*{specialization}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="contactInfo">Контакты</label>
+            <div class="control">
+                <input type="text" th:field="*{contactInfo}" th:errorclass="invalid" maxlength="150">
+                <div class="error" th:if="${#fields.hasErrors('contactInfo')}" th:errors="*{contactInfo}">Ошибка</div>
+            </div>
+        </div>
+
+        <p class="muted">* — обязательные поля</p>
+
+        <div class="buttons">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${form.id == null} ? 'Добавить' : 'Сохранить'">Добавить</button>
+            <a class="btn"
+               th:href="${form.id == null} ? @{/guides} : @{/guides/{id}(id=${form.id})}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

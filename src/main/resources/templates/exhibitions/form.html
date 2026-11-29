@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Выставка')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container container-narrow">
+
+    <div class="page-head">
+        <h1 th:text="${form.id == null} ? 'Новая выставка' : 'Редактирование выставки'">Новая выставка</h1>
+    </div>
+
+    <form method="post" th:action="@{/exhibitions/save}" th:object="${form}" novalidate class="card form">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="field">
+            <label for="name">Название *</label>
+            <div class="control">
+                <input type="text" th:field="*{name}" th:errorclass="invalid" maxlength="150">
+                <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="theme">Тема</label>
+            <div class="control">
+                <input type="text" th:field="*{theme}" th:errorclass="invalid" maxlength="200">
+                <div class="error" th:if="${#fields.hasErrors('theme')}" th:errors="*{theme}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="place">Место</label>
+            <div class="control">
+                <input type="text" th:field="*{place}" th:errorclass="invalid" maxlength="150">
+                <div class="error" th:if="${#fields.hasErrors('place')}" th:errors="*{place}">Ошибка</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="startDate">Начало *</label>
+            <div class="control control-row">
+                <div>
+                    <input type="date" th:field="*{startDate}" th:errorclass="invalid">
+                    <div class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}">Ошибка</div>
+                </div>
+                <label class="inline-label" for="endDate">Окончание *</label>
+                <div>
+                    <input type="date" th:field="*{endDate}" th:errorclass="invalid">
+                    <div class="error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}">Ошибка</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="muted">* — обязательные поля</p>
+
+        <div class="buttons">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${form.id == null} ? 'Добавить' : 'Сохранить'">Добавить</button>
+            <a class="btn"
+               th:href="${form.id == null} ? @{/exhibitions} : @{/exhibitions/{id}(id=${form.id})}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

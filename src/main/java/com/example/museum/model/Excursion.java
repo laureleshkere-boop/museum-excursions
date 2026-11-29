@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * две экскурсии в один и тот же момент времени.
  */
 @Entity
-@Table(name = "excursion",
+@Table(name = "excursions",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_excursion_guide_datetime",
                 columnNames = {"guide_id", "date_time"}))

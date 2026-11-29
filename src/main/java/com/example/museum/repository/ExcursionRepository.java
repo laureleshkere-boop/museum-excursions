@@ -41,4 +41,16 @@ public interface ExcursionRepository extends JpaRepository<Excursion, Long> {
 
     /** Занят ли гид в указанный момент другой экскурсией (кроме экскурсии с id = excludeId). */
     boolean existsByGuideIdAndDateTimeAndIdNot(Long guideId, LocalDateTime dateTime, Long excludeId);
+
+    /** Сколько экскурсий у выставки (для просмотра и проверки перед удалением). */
+    long countByExhibitionId(Long exhibitionId);
+
+    /** Сколько экскурсий у гида (для просмотра и проверки перед удалением). */
+    long countByGuideId(Long guideId);
+
+    /** Экскурсии выставки раньше указанного момента (проверка при сдвиге даты начала выставки). */
+    long countByExhibitionIdAndDateTimeBefore(Long exhibitionId, LocalDateTime dateTime);
+
+    /** Экскурсии выставки не раньше указанного момента (проверка при сдвиге даты окончания выставки). */
+    long countByExhibitionIdAndDateTimeGreaterThanEqual(Long exhibitionId, LocalDateTime dateTime);
 }

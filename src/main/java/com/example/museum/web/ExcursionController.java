@@ -40,6 +40,12 @@ public class ExcursionController {
         this.guideService = guideService;
     }
 
+    /** Подсвечивает раздел «Расписание» в верхнем меню. */
+    @ModelAttribute("activeMenu")
+    public String activeMenu() {
+        return "excursions";
+    }
+
     /** Список экскурсий (аналог формы Ф2) с фильтрами по выставке, гиду и периоду дат. */
     @GetMapping
     public String list(@RequestParam(required = false) Long exhibitionId,

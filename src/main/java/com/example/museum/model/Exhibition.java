@@ -14,7 +14,7 @@ import java.util.List;
 
 /** Выставка. Одна выставка — много экскурсий. */
 @Entity
-@Table(name = "exhibition")
+@Table(name = "exhibitions")
 public class Exhibition {
 
     @Id
@@ -38,8 +38,8 @@ public class Exhibition {
     @OneToMany(mappedBy = "exhibition")
     private List<Excursion> excursions = new ArrayList<>();
 
-    protected Exhibition() {
-        // нужен JPA
+    /** Нужен JPA; публичный, потому что сервис создаёт пустую выставку и заполняет её из формы. */
+    public Exhibition() {
     }
 
     public Exhibition(String name, String theme, String place, LocalDate startDate, LocalDate endDate) {

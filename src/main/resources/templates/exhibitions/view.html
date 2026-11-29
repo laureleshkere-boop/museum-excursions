@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Выставка')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-head">
+        <h1 th:text="${exhibition.name}">Название выставки</h1>
+    </div>
+
+    <section class="card">
+        <h2>Сведения о выставке</h2>
+        <dl>
+            <dt>Тема</dt>
+            <dd th:text="${exhibition.theme != null ? exhibition.theme : '–'}">Тема</dd>
+            <dt>Место</dt>
+            <dd th:text="${exhibition.place != null ? exhibition.place : '–'}">Место</dd>
+            <dt>Дата начала</dt>
+            <dd th:text="${#temporals.format(exhibition.startDate, 'dd.MM.yyyy')}">01.01.2026</dd>
+            <dt>Дата окончания</dt>
+            <dd th:text="${#temporals.format(exhibition.endDate, 'dd.MM.yyyy')}">01.02.2026</dd>
+            <dt>Экскурсий</dt>
+            <dd>
+                <span th:text="${excursionCount}">0</span>
+                <a th:if="${excursionCount > 0}"
+                   th:href="@{/excursions(exhibitionId=${exhibition.id})}">— показать в расписании</a>
+            </dd>
+        </dl>
+    </section>
+
+    <div class="buttons">
+        <a class="btn" th:href="@{/exhibitions}">← К списку</a>
+        <a class="btn btn-primary" th:href="@{/exhibitions/{id}/edit(id=${exhibition.id})}">Изменить</a>
+        <form class="inline" method="post"
+              th:action="@{/exhibitions/{id}/delete(id=${exhibition.id})}"
+              onsubmit="return confirm('Удалить эту выставку?');">
+            <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

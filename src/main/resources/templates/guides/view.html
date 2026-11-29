@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Гид')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-head">
+        <h1 th:text="${guide.fullName}">Фамилия Имя</h1>
+    </div>
+
+    <section class="card">
+        <h2>Сведения о гиде</h2>
+        <dl>
+            <dt>Фамилия</dt>
+            <dd th:text="${guide.lastName}">Фамилия</dd>
+            <dt>Имя</dt>
+            <dd th:text="${guide.firstName}">Имя</dd>
+            <dt>Специализация</dt>
+            <dd th:text="${guide.specialization != null ? guide.specialization : '–'}">Специализация</dd>
+            <dt>Контакты</dt>
+            <dd th:text="${guide.contactInfo != null ? guide.contactInfo : '–'}">Контакты</dd>
+            <dt>Экскурсий</dt>
+            <dd>
+                <span th:text="${excursionCount}">0</span>
+                <a th:if="${excursionCount > 0}"
+                   th:href="@{/excursions(guideId=${guide.id})}">— показать в расписании</a>
+            </dd>
+        </dl>
+    </section>
+
+    <div class="buttons">
+        <a class="btn" th:href="@{/guides}">← К списку</a>
+        <a class="btn btn-primary" th:href="@{/guides/{id}/edit(id=${guide.id})}">Изменить</a>
+        <form class="inline" method="post"
+              th:action="@{/guides/{id}/delete(id=${guide.id})}"
+              onsubmit="return confirm('Удалить этого гида?');">
+            <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

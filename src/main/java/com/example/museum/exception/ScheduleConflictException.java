@@ -1,19 +1,11 @@
 package com.example.museum.exception;
 
 /**
- * Нарушено правило планирования (гид занят, дата вне периода выставки, дата в прошлом).
- * Содержит имя поля формы, к которому нужно привязать сообщение об ошибке.
+ * Нарушено правило планирования экскурсии (гид занят, дата вне периода выставки, дата в прошлом).
  */
-public class ScheduleConflictException extends RuntimeException {
-
-    private final String field;
+public class ScheduleConflictException extends BusinessRuleException {
 
     public ScheduleConflictException(String field, String message) {
-        super(message);
-        this.field = field;
-    }
-
-    public String getField() {
-        return field;
+        super(field, message);
     }
 }

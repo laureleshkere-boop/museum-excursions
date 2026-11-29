@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Отчёты')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="page-head">
+        <h1>Отчёты</h1>
+    </div>
+    <p class="muted">Каждый отчёт можно посмотреть на экране и скачать в формате Excel (.xlsx).
+        По умолчанию период — ближайшие 30 дней, его можно изменить на странице отчёта.</p>
+
+    <div class="report-cards">
+        <section class="card">
+            <h2>Расписание экскурсий</h2>
+            <p>Список экскурсий за период с датой, временем, темой, выставкой и гидом.
+                Можно отфильтровать по выставке и гиду.</p>
+            <div class="buttons">
+                <a class="btn btn-primary" th:href="@{/reports/schedule}">Открыть</a>
+                <a class="btn" th:href="@{/reports/schedule/xlsx}">Скачать .xlsx</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Загрузка гидов</h2>
+            <p>Сколько экскурсий ведёт каждый гид за период. Гиды без экскурсий тоже попадают в отчёт.</p>
+            <div class="buttons">
+                <a class="btn btn-primary" th:href="@{/reports/guide-load}">Открыть</a>
+                <a class="btn" th:href="@{/reports/guide-load/xlsx}">Скачать .xlsx</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Сводный отчёт</h2>
+            <p>Итоги экскурсионной деятельности за период: всего экскурсий, задействованные выставки и гиды,
+                разбивка по выставкам.</p>
+            <div class="buttons">
+                <a class="btn btn-primary" th:href="@{/reports/summary}">Открыть</a>
+                <a class="btn" th:href="@{/reports/summary/xlsx}">Скачать .xlsx</a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

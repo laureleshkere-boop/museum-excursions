@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Сводный отчёт')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="page-head">
+        <h1>Сводный отчёт по экскурсионной деятельности</h1>
+        <a class="btn" th:href="@{/reports}">← К отчётам</a>
+    </div>
+
+    <div class="notice" th:if="${notice}" th:text="${notice}">Уведомление</div>
+
+    <form class="filters" method="get" th:action="@{/reports/summary}">
+        <label>С
+            <input type="date" name="from" th:value="${from}">
+        </label>
+        <label>По
+            <input type="date" name="to" th:value="${to}">
+        </label>
+        <button class="btn btn-primary" type="submit">Сформировать</button>
+    </form>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/reports/summary/xlsx(from=${from}, to=${to})}">Скачать .xlsx</a>
+        <span class="muted"
+              th:text="'Период: ' + ${#temporals.format(from, 'dd.MM.yyyy')} + ' — ' + ${#temporals.format(to, 'dd.MM.yyyy')}">Период</span>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="value" th:text="${report.totalExcursions()}">0</div>
+            <div class="label">Всего экскурсий</div>
+        </div>
+        <div class="stat">
+            <div class="value" th:text="${report.exhibitionsInvolved()}">0</div>
+            <div class="label">Выставок с экскурсиями</div>
+        </div>
+        <div class="stat">
+            <div class="value" th:text="${report.guidesInvolved()}">0</div>
+            <div class="label">Задействовано гидов</div>
+        </div>
+    </div>
+
+    <h2>Экскурсии по выставкам</h2>
+    <table class="data">
+        <thead>
+        <tr>
+            <th>Выставка</th>
+            <th class="num">Экскурсий</th>
+            <th class="num">Доля</th>
+            <th class="num">Гидов</th>
+            <th class="num">Первая экскурсия</th>
+            <th class="num">Последняя экскурсия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${report.rows()}">
+            <td th:text="${r.name()}">Выставка</td>
+            <td class="num" th:text="${r.excursions()}">0</td>
+            <td class="num" th:text="${#numbers.formatPercent(r.share(), 1, 1)}">0 %</td>
+            <td class="num" th:text="${r.guides()}">0</td>
+            <td class="num" th:text="${r.firstDate() != null ? #temporals.format(r.firstDate(), 'dd.MM.yyyy') : '—'}">—</td>
+            <td class="num" th:text="${r.lastDate() != null ? #temporals.format(r.lastDate(), 'dd.MM.yyyy') : '—'}">—</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(report.rows())}">
+            <td colspan="6" class="empty">Выставок пока нет</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td>Итого</td>
+            <td class="num" th:text="${report.totalExcursions()}">0</td>
+            <td class="num" th:text="${#numbers.formatPercent(report.totalExcursions() > 0 ? 1.0 : 0.0, 1, 1)}">0 %</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        </tfoot>
+    </table>
+</main>
+</body>
+</html>

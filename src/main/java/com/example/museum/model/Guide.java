@@ -13,7 +13,7 @@ import java.util.List;
 
 /** Гид. Один гид — много экскурсий. */
 @Entity
-@Table(name = "guide")
+@Table(name = "guides")
 public class Guide {
 
     @Id
@@ -35,8 +35,8 @@ public class Guide {
     @OneToMany(mappedBy = "guide")
     private List<Excursion> excursions = new ArrayList<>();
 
-    protected Guide() {
-        // нужен JPA
+    /** Нужен JPA; публичный, потому что сервис создаёт пустого гида и заполняет его из формы. */
+    public Guide() {
     }
 
     public Guide(String lastName, String firstName, String specialization, String contactInfo) {

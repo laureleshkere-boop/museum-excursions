@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Загрузка гидов — отчёт')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="page-head">
+        <h1>Отчёт: загрузка гидов</h1>
+        <a class="btn" th:href="@{/reports}">← К отчётам</a>
+    </div>
+
+    <div class="notice" th:if="${notice}" th:text="${notice}">Уведомление</div>
+
+    <form class="filters" method="get" th:action="@{/reports/guide-load}">
+        <label>С
+            <input type="date" name="from" th:value="${from}">
+        </label>
+        <label>По
+            <input type="date" name="to" th:value="${to}">
+        </label>
+        <button class="btn btn-primary" type="submit">Сформировать</button>
+    </form>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/reports/guide-load/xlsx(from=${from}, to=${to})}">Скачать .xlsx</a>
+        <span class="muted"
+              th:text="'Период: ' + ${#temporals.format(from, 'dd.MM.yyyy')} + ' — ' + ${#temporals.format(to, 'dd.MM.yyyy')}">Период</span>
+    </div>
+
+    <table class="data">
+        <thead>
+        <tr>
+            <th>Гид</th>
+            <th>Специализация</th>
+            <th class="num">Экскурсий за период</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${rows}">
+            <td th:text="${r.fullName()}">Фамилия Имя</td>
+            <td th:text="${r.specialization() != null ? r.specialization() : '–'}">Специализация</td>
+            <td class="num" th:text="${r.excursions()}">0</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(rows)}">
+            <td colspan="3" class="empty">Гидов пока нет</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td colspan="2">Всего экскурсий</td>
+            <td class="num" th:text="${total}">0</td>
+        </tr>
+        </tfoot>
+    </table>
+</main>
+</body>
+</html>

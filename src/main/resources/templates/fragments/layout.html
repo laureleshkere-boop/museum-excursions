@@ -12,15 +12,20 @@
 
 <body>
 
+<!-- Верхнее меню; активный раздел задаёт атрибут модели activeMenu (см. @ModelAttribute в контроллерах) -->
 <header class="topbar" th:fragment="header">
     <a class="brand" th:href="@{/excursions}">Организация выставок в музее</a>
     <nav>
-        <a th:href="@{/excursions}">Расписание экскурсий</a>
+        <a th:href="@{/excursions}" th:classappend="${activeMenu == 'excursions'} ? 'active'">Расписание</a>
+        <a th:href="@{/exhibitions}" th:classappend="${activeMenu == 'exhibitions'} ? 'active'">Выставки</a>
+        <a th:href="@{/guides}" th:classappend="${activeMenu == 'guides'} ? 'active'">Гиды</a>
+        <a th:href="@{/reports}" th:classappend="${activeMenu == 'reports'} ? 'active'">Отчёты</a>
     </nav>
 </header>
 
 <div th:fragment="flash">
     <div class="flash" th:if="${success}" th:text="${success}">Сообщение</div>
+    <div class="flash flash-error" th:if="${error}" th:text="${error}">Ошибка</div>
 </div>
 
 </body>

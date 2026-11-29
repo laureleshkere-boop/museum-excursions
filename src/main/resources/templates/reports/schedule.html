@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Расписание экскурсий — отчёт')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="page-head">
+        <h1>Отчёт: расписание экскурсий</h1>
+        <a class="btn" th:href="@{/reports}">← К отчётам</a>
+    </div>
+
+    <div class="notice" th:if="${notice}" th:text="${notice}">Уведомление</div>
+
+    <form class="filters" method="get" th:action="@{/reports/schedule}">
+        <label>С
+            <input type="date" name="from" th:value="${from}">
+        </label>
+        <label>По
+            <input type="date" name="to" th:value="${to}">
+        </label>
+        <label>Выставка
+            <select name="exhibitionId">
+                <option value="">Все выставки</option>
+                <option th:each="ex : ${exhibitions}"
+                        th:value="${ex.id}"
+                        th:text="${ex.name}"
+                        th:selected="${ex.id == exhibitionId}">Выставка</option>
+            </select>
+        </label>
+        <label>Гид
+            <select name="guideId">
+                <option value="">Все гиды</option>
+                <option th:each="g : ${guides}"
+                        th:value="${g.id}"
+                        th:text="${g.fullName}"
+                        th:selected="${g.id == guideId}">Гид</option>
+            </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Сформировать</button>
+    </form>
+
+    <div class="toolbar">
+        <a class="btn"
+           th:href="@{/reports/schedule/xlsx(exhibitionId=${exhibitionId}, guideId=${guideId}, from=${from}, to=${to})}">
+            Скачать .xlsx</a>
+        <span class="muted"
+              th:text="'Период: ' + ${#temporals.format(from, 'dd.MM.yyyy')} + ' — ' + ${#temporals.format(to, 'dd.MM.yyyy')}">Период</span>
+    </div>
+
+    <table class="data">
+        <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Тема</th>
+            <th>Выставка</th>
+            <th>Гид</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${rows}">
+            <td th:text="${#temporals.format(e.dateTime, 'dd.MM.yyyy')}">01.01.2026</td>
+            <td th:text="${#temporals.format(e.dateTime, 'HH:mm')}">10:00</td>
+            <td th:text="${e.topic}">Тема</td>
+            <td th:text="${e.exhibition.name}">Выставка</td>
+            <td th:text="${e.guide.fullName}">Гид</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(rows)}">
+            <td colspan="5" class="empty">За выбранный период экскурсий нет</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td colspan="5" th:text="'Всего экскурсий: ' + ${#lists.size(rows)}">Всего экскурсий: 0</td>
+        </tr>
+        </tfoot>
+    </table>
+</main>
+</body>
+</html>
